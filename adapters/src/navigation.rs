@@ -113,6 +113,29 @@ impl Navigation {
     }
 }
 
+/// CEL preserves the Rust Book's chapter and section numbers in its source IDs.
+/// Front matter, appendices and experimental pages may have no chapter number.
+pub(crate) fn rust_book_number(id: &str) -> Option<String> {
+    let (chapter, rest) = id.strip_prefix("ch")?.split_once('-')?;
+    let (section, _) = rest.split_once('-')?;
+    if chapter.len() != 2
+        || section.len() != 2
+        || !chapter
+            .bytes()
+            .chain(section.bytes())
+            .all(|byte| byte.is_ascii_digit())
+    {
+        return None;
+    }
+    let chapter = chapter.parse::<u8>().ok().filter(|number| *number > 0)?;
+    let section = section.parse::<u8>().ok()?;
+    Some(if section == 0 {
+        chapter.to_string()
+    } else {
+        format!("{chapter}.{section}")
+    })
+}
+
 fn finish_node(stack: &mut Vec<(usize, NavigationNode)>, roots: &mut Vec<NavigationNode>) {
     let (_, node) = stack.pop().expect("pending summary node");
     match stack.last_mut() {
@@ -124,6 +147,19 @@ fn finish_node(stack: &mut Vec<(usize, NavigationNode)>, roots: &mut Vec<Navigat
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn rust_book_numbers_follow_pinned_source_ids() {
+        for (id, expected) in [
+            ("ch01-00-getting-started", Some("1")),
+            ("ch01-03-hello-cargo", Some("1.3")),
+            ("ch06-02-match", Some("6.2")),
+            ("ch00-00-introduction", None),
+            ("appendix-01-keywords", None),
+            ("chapter-overview", None),
+        ] {
+            assert_eq!(rust_book_number(id).as_deref(), expected, "{id}");
+        }
+    }
     #[test]
     fn format_one_declarations_without_navigation_keep_the_original_contents() -> Result<()> {
         let spec: crate::Declaration =

@@ -1,0 +1,66 @@
+# Opening passage in the pinned CEL Rust Book: ch01-02-hello-world (Hello, World!).
+requires {
+  schema {
+    full_name: "qn.tablet.reader.guided.v05.Reader/RenderText"
+    descriptor {
+      algorithm: SHA256
+      value: "\210o\376\334\350\362\002\032\325\217\371\3151z\217\356\316\205\374j\207\302\277.\222R\'?\266\356s\003"
+    }
+  }
+}
+provides {
+  schema {
+    full_name: "qn.tablet.v05.Chapter"
+    descriptor {
+      algorithm: SHA256
+      value: "HD\346\204\245(\364\241\314\346\322\235\200\246x\373y\340\234\005\1776\227:\345*&z\210\355d^"
+    }
+  }
+  provider {
+    uuid {
+      value: "\337\310<\375\027\341[_\240U\343\245h\032\300@"
+    }
+  }
+}
+provides {
+  schema {
+    full_name: "qn.tablet.reader.v05.Actions"
+    descriptor {
+      algorithm: SHA256
+      value: "\340F\205\000f\270m\001\261\302\205\246\234\250t\007\242\237\304\035y\266\3362\276\002\212\244|\225\210\177"
+    }
+  }
+  provider {
+    uuid {
+      value: "\337\310<\375\027\341[_\240U\343\245h\032\300@"
+    }
+  }
+}
+provides {
+  schema {
+    full_name: "qn.tablet.location.v05.Location"
+    descriptor {
+      algorithm: SHA256
+      value: "g\356\222\326e\273\r\205\363|\324\005\313N?]b\032\002\363\326\024#>\371\230\026\344:\220\005!"
+    }
+  }
+  provider {
+    uuid {
+      value: "\337\310<\375\027\341[_\240U\343\245h\032\300@"
+    }
+  }
+}
+provides {
+  schema {
+    full_name: "qn.tablet.outline.v05.Outline"
+    descriptor {
+      algorithm: SHA256
+      value: "\354M\2416K\rq\361\273\315\240\007\347\357\207\221\345\216\326\353s\3459\377\375@\357`\300ae\312"
+    }
+  }
+  provider {
+    uuid {
+      value: "\331\346E~\306\221VW\231\340\'A\204Q{\366"
+    }
+  }
+}

@@ -1,5 +1,8 @@
 """Verify the public entry artifacts against the local adapter and reader release."""
 import argparse
+import base64
+import json
+import uuid
 import hashlib
 from pathlib import Path
 import subprocess
@@ -26,13 +29,15 @@ def verify(args):
     posit = message(COURSES.parent/"contracts/quneic.learning/0.5.0/learning.fds", "qune.core.Posit")
     release = skene.FromString((args.reader_release/"skene.pb").read_bytes())
     method_name = ("qn.tablet.reader.located.v05.Reader/Render" if args.located else
-                   "qn.tablet.reader.attributed.v05.Reader/Render")
+                   "qn.tablet.reader.guided.v05.Reader/RenderText")
     method, = [p.schema for p in release.provides if p.schema.full_name == method_name]
-    method_descriptor = args.reader_release / ("located.fds" if args.located else "attributed.fds")
+    method_descriptor = args.reader_release / ("located.fds" if args.located else "guided.fds")
     assert method.descriptor.value == hashlib.sha256(method_descriptor.read_bytes()).digest(), method_name
     schemas = {"qn.tablet.v05.Chapter": "tablet.fds", "qn.tablet.reader.v05.Actions": "reader.fds"}
     if args.located:
         schemas.update({"qn.tablet.assets.v05.ChapterAssets": "assets.fds", "qn.tablet.location.v05.Location": "location.fds"})
+    else:
+        schemas.update({"qn.tablet.location.v05.Location":"location.fds","qn.tablet.outline.v05.Outline":"outline.fds"})
     courses = args.courses or COURSES
     for original, chapter, title in ENTRIES:
         if args.located and original == COURSES:
@@ -40,7 +45,7 @@ def verify(args):
         checkout = courses / original.relative_to(COURSES)
         with (checkout/"Qrate.toml").open("rb") as stream:
             manifest = tomllib.load(stream)
-        assert manifest["requires"]["qn.tablet.reader"] == ("=0.5.2" if args.located else "=0.5.1")
+        assert manifest["requires"]["qn.tablet.reader"] == ("=0.5.2" if args.located else "=0.5.3")
         item, = [a for a in manifest["artifacts"] if a["role"]=="qune.compose.Skene"]
         raw = (checkout/item["path"]).read_bytes()
         assert len(raw)==item["byte_size"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
@@ -56,7 +61,14 @@ def verify(args):
              "--chapter-posit","rust-book",chapter]))
         things = {e.target.thing.SerializeToString(deterministic=True) for e in published.diff.edits}
         assert len(things)==1 and any(e.value.string_value==title for e in published.diff.edits)
-        assert {p.provider.SerializeToString(deterministic=True) for p in entry.provides}==things
+        assert {p.provider.SerializeToString(deterministic=True) for p in entry.provides if p.schema.full_name!="qn.tablet.outline.v05.Outline"}==things
+        if not args.located:
+            root=json.loads((courses/"connected-lessons/root.json").read_bytes())
+            revision=type(entry.provides[0].provider)()
+            revision.uuid.value=base64.b64decode(root["aliases"]["rust-book"]["uuid"]["value"])
+            hub=uuid.uuid5(uuid.NAMESPACE_URL,"urn:quneic:learning:contents:v1:"+revision.SerializeToString(deterministic=True).hex())
+            outline,=[p for p in entry.provides if p.schema.full_name=="qn.tablet.outline.v05.Outline"]
+            assert outline.provider.uuid.value==hub.bytes
         assert len(entry.provides) == len(schemas), "one provision per reader operand is required"
         pins = {p.schema.full_name:p.schema.descriptor.value for p in entry.provides}
         assert pins == {name:hashlib.sha256((args.reader_release/file).read_bytes()).digest()

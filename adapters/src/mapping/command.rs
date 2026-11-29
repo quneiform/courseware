@@ -32,6 +32,38 @@ pub fn validate_learning_map() -> Result<()> {
         )
     };
     let catalog = Catalog::open(Path::new(root), Path::new(packages))?;
+    if let [flag, alias] = rest
+        && flag == "--course-outline"
+    {
+        let course = catalog
+            .courses
+            .get(alias)
+            .context("unknown adapted course")?;
+        let numbered = course.tablet.id == "rust-book";
+        let mut pending: Vec<_> = course
+            .navigation
+            .roots
+            .iter()
+            .rev()
+            .map(|node| (node, None))
+            .collect();
+        let mut entries = Vec::new();
+        while let Some((node, parent)) = pending.pop() {
+            pending.extend(
+                node.children
+                    .iter()
+                    .rev()
+                    .map(|child| (child, Some(node.chapter_id.as_str()))),
+            );
+            entries.push(serde_json::json!({
+                "chapter_id": node.chapter_id,
+                "parent": parent,
+                "number": numbered.then(|| crate::navigation::rust_book_number(&node.chapter_id)).flatten(),
+            }));
+        }
+        println!("{}", serde_json::to_string(&entries)?);
+        return Ok(());
+    }
     if rest == ["--draft"] {
         let source = std::fs::read_to_string(map)?;
         let resolved = mapping::resolve(&catalog, Path::new(map), &source)?;
