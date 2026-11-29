@@ -1,10 +1,10 @@
 # Opening passage in the pinned CEL Rust Book: ch06-02-match (The `match` Control Flow Construct).
 requires {
   schema {
-    full_name: "qn.tablet.reader.attributed.v05.Reader/Render"
+    full_name: "qn.tablet.reader.guided.v05.Reader/RenderText"
     descriptor {
       algorithm: SHA256
-      value: "d\334Fe/\330\374G\002\326/j\226\225\341\333U+\\L\274\214\253e\211S\344\246;\177\334M"
+      value: "\210o\376\334\350\362\002\032\325\217\371\3151z\217\356\316\205\374j\207\302\277.\222R\'?\266\356s\003"
     }
   }
 }
@@ -33,6 +33,34 @@ provides {
   provider {
     uuid {
       value: "\242\245\305\232\245\345P\002\203\356lZ\303\321\356}"
+    }
+  }
+}
+provides {
+  schema {
+    full_name: "qn.tablet.location.v05.Location"
+    descriptor {
+      algorithm: SHA256
+      value: "g\356\222\326e\273\r\205\363|\324\005\313N?]b\032\002\363\326\024#>\371\230\026\344:\220\005!"
+    }
+  }
+  provider {
+    uuid {
+      value: "\242\245\305\232\245\345P\002\203\356lZ\303\321\356}"
+    }
+  }
+}
+provides {
+  schema {
+    full_name: "qn.tablet.outline.v05.Outline"
+    descriptor {
+      algorithm: SHA256
+      value: "\354M\2416K\rq\361\273\315\240\007\347\357\207\221\345\216\326\353s\3459\377\375@\357`\300ae\312"
+    }
+  }
+  provider {
+    uuid {
+      value: ",\014_P\010\256[\247\247\367;\205m\\\312\307"
     }
   }
 }

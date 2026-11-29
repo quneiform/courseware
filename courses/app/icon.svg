@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024">
+  <title>Learning — open book</title>
+  <rect x="16" y="16" width="224" height="224" rx="49" fill="#143d39"/>
+  <g transform="translate(0 -7)" fill="none" stroke="#efdcb3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 103 60 74v74l68 30 68-30V74l-68 29v75"/>
+    <path d="m51 165 77 34 77-34"/>
+  </g>
+</svg>

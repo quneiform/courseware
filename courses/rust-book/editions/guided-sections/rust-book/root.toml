@@ -1,0 +1,12 @@
+[module]
+name = "courseware.rust-book"
+version = "0.5.3"
+
+[requires]
+"qn.tablet.reader" = "=0.5.3"
+
+[[artifacts]]
+role = "qune.compose.Skene"
+path = "entry.skene.pb"
+sha256 = "b7952860e3296f5e66c199793c675cff44b02e6b921017cb2be5e097ee03a4fc"
+byte_size = 462

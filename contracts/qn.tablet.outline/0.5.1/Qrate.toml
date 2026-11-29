@@ -1,0 +1,4 @@
+[module]
+name = "qn.tablet.outline.contract"
+version = "0.5.1"
+description = "Typed order and enrolled outline destinations for a Tablet."

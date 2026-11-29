@@ -98,3 +98,20 @@ scrolled to the heading in *Installation*, the corrected action in *Fixing
 Ownership Errors* opened *Unsafe Rust*, and the first *Introduction* figure
 decoded to the pinned 1000 × 673 PNG. Learner position and exercise-effect
 migration require independent enrollment for this edition.
+
+## Guided sections in the standalone four-course app
+
+Use a separate recursive courseware checkout for this successor. Starting with the published format 1 checkout, select `editions/source-anchors.toml` and regenerate `connected-lessons/root.json` with the adapter as described above. Under `courses`, install the declared aggregate and Rust Book entries from the guided edition.
+
+```sh
+cp rust-book/editions/guided-sections/connected/root.toml Qrate.toml
+cp rust-book/editions/guided-sections/rust-book/root.toml rust-book/Qrate.toml
+for file in entry.skene.pb entry.skene.textproto; do
+    cp "rust-book/editions/guided-sections/connected/$file" "$file"
+    cp "rust-book/editions/guided-sections/rust-book/$file" "rust-book/$file"
+done
+```
+
+The aggregate package is `courseware.connected-courses@0.5.5` and the Rust Book package is `courseware.rust-book@0.5.3`. Both use the guided text reader. The aggregate opens *The `match` Control Flow Construct* and the book opens *Hello, World!*, with different chapter and outline Things from the format 1 edition. The selected root declaration has SHA-256 `831a61749c4a63f6c3ba9ebb614ea2917c0446e5a67e7c2379b44448afe5c3a7`.
+
+Build the aggregate's `connected-learning` target from this checkout. In the operator’s guided contents policy, select the existing `rust-book/editions/sections.json` only for the `rust-book` key in `section_members_by_edition`. Each selected file has an absolute `path` in the reviewed checkout and a `sha256`. Other courses keep their own chapter-level reading locations. Keep the prior checkout and its learner history available under their original edition identities.

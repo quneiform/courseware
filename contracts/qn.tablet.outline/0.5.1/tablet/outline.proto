@@ -1,0 +1,19 @@
+edition = "2023";
+package qn.tablet.outline.v05;
+option features.field_presence = IMPLICIT;
+
+message Outline {
+  string title = 1;
+  repeated Entry entries = 2;
+}
+message Entry {
+  string id = 1;
+  string parent = 2;
+  string chapter_id = 3;
+  string fragment = 4;
+  string label = 5;
+  bytes member_sha256 = 6; // Exact independently enrolled selection invocation.
+  string previous = 7; // Authored sequence; the learner session owns visit history.
+  string next = 8;
+  string chapter_revision = 9;
+}

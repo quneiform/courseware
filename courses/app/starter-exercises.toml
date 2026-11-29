@@ -1,0 +1,14 @@
+format_version = 1
+
+# Count the subset of exercise attempts that satisfy a predicate.
+[[exercises]]
+course = "rust-book"
+passage = "ch13-02-iterators"
+language = "cel"
+text = "attempts.filter(a, a.passed).size()"
+
+[[exercises]]
+course = "cs2023"
+passage = "images-and-preimages"
+language = "cel"
+text = "attempts.filter(a, a.passed).size()"

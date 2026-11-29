@@ -1,0 +1,17 @@
+{
+  "program_version": "0.5.10",
+  "core_version": "0.5.2",
+  "program": "bin/project-owner",
+  "state_id": "connected-learning",
+  "descriptor": "contracts/directory.fds",
+  "descriptor_sha256": "e37f623e3f09260940179f156363b75bb5a242d5d31482fb483bf779ac503372",
+  "selection_descriptor": "contracts/selection.fds",
+  "selection_sha256": "8d0cc7c60dda58a27aec1dc2a7210b04e2bdb96107239cdfdbde76799b3aad78",
+  "scratch_descriptor": "contracts/scratch.fds",
+  "starter_exercises": "app/starter-exercises.toml",
+  "coding": {
+    "course": "rust-book",
+    "descriptor_sha256": "a4036cf748d70c713d0b60e220afb5b6291f9cd44ca4bb9a3a5e1db8b088a55e",
+    "terminal_descriptor_sha256": "8a3421393cb828bfd1dd59636b4ba926de891ffbff682c82ba7a5e5a94031678"
+  }
+}

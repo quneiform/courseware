@@ -14,5 +14,5 @@ fn main() -> anyhow::Result<()> {
                 .ok_or_else(|| anyhow::anyhow!("Missing course repository"))
         })
         .collect::<anyhow::Result<Vec<_>>>()?;
-    tablet_as_app::run(declaration, &roster)
+    tablet_as_app::run_with_forms(declaration, &roster, Some(include_bytes!("forms.json")))
 }
