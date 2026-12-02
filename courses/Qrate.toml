@@ -1,6 +1,6 @@
 [module]
 name = "courseware.connected-courses"
-version = "0.5.15"
+version = "0.5.16"
 
 [requires]
 "qn.tablet.app" = "=0.5.8"
