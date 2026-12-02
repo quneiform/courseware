@@ -1,6 +1,6 @@
 [module]
 name = "courseware.connected-courses"
-version = "0.5.16"
+version = "0.5.17"
 
 [requires]
 "qn.tablet.app" = "=0.5.8"
@@ -21,7 +21,7 @@ range = "=0.5.3"
 [[subqrates]]
 path = "connected-lessons"
 name = "quneic.learning.connected-lessons"
-range = "=0.5.1"
+range = "=0.5.2"
 
 [run]
 desktop = ["connected-learning"]

@@ -1,7 +1,7 @@
 [module]
 name = "quneic.learning.connected-lessons"
-version = "0.5.1"
+version = "0.5.2"
 
 [requires]
-"quneic.learning.contract" = "=0.5.0"
-"courseware.adapters" = "=0.5.2"
+"quneic.learning.contract" = "=0.5.1"
+"courseware.adapters" = "=0.5.3"

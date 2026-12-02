@@ -1,0 +1,16 @@
+edition = "2023";
+package quneic.learning.guide.v05;
+import "quneic/learning/contents/v05/contents.proto";
+import "core.proto";
+// One reading-order row from the adapter selected for this edition.
+message Passage {
+  string chapter_id = 1;
+  string parent = 2;
+  string number = 3;
+}
+message PublishRequest {
+  quneic.learning.contents.v05.PublishRequest contents = 1;
+  string title = 2;
+  repeated Passage passages = 3;
+}
+service Guide { rpc Publish(PublishRequest) returns (qune.core.Posit); }

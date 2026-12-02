@@ -1,5 +1,5 @@
 //! Encode one pinned passage or public quiz prompt at a time.
-use super::{Catalog, core, expr, validate, wire};
+use super::{Catalog, core, expr, protoarc, wire};
 use crate::{Block, QuestionKind};
 use anyhow::{Context, Result};
 use buffa::{Message, MessageName};
@@ -180,8 +180,8 @@ fn field_edits<const N: usize>(
             .into(),
             path: core::FieldPath {
                 schema: schema.clone().into(),
-                path: validate::FieldPath {
-                    elements: vec![validate::FieldPathElement {
+                path: protoarc::FieldPath {
+                    elements: vec![protoarc::FieldPathElement {
                         field_number: Some(index as i32 + 1),
                         ..Default::default()
                     }],

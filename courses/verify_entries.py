@@ -26,7 +26,7 @@ def message(descriptor, name):
 
 def verify(args):
     skene = message(args.compose_schema, "qune.compose.Skene")
-    posit = message(COURSES.parent/"contracts/quneic.learning/0.5.0/learning.fds", "qune.core.Posit")
+    posit = message(COURSES.parent/"contracts/quneic.learning/0.5.1/learning.fds", "qune.core.Posit")
     release = skene.FromString((args.reader_release/"skene.pb").read_bytes())
     method_name = ("qn.tablet.reader.located.v05.Reader/Render" if args.located else
                    "qn.tablet.reader.guided.v05.Reader/RenderText")
