@@ -1,5 +1,5 @@
 {
-  "program_version": "0.5.11",
+  "program_version": "0.5.12",
   "core_version": "0.5.3",
   "program": "bin/project-owner",
   "state_id": "connected-learning",
