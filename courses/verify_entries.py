@@ -45,7 +45,7 @@ def verify(args):
         checkout = courses / original.relative_to(COURSES)
         with (checkout/"Qrate.toml").open("rb") as stream:
             manifest = tomllib.load(stream)
-        assert manifest["requires"]["qn.tablet.reader"] == ("=0.5.2" if args.located else "=0.5.3")
+        assert manifest["requires"]["qn.tablet.reader"] == ("=0.5.2" if args.located else "=0.5.4")
         item, = [a for a in manifest["artifacts"] if a["role"]=="qune.compose.Skene"]
         raw = (checkout/item["path"]).read_bytes()
         assert len(raw)==item["byte_size"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
