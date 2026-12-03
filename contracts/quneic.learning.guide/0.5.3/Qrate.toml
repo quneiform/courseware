@@ -1,0 +1,6 @@
+[module]
+name = "quneic.learning.guide.contract"
+version = "0.5.3"
+description = "Publish an edition outline with its ordered chapters and selected sections."
+[requires]
+"quneic.learning.contents.contract" = "=0.5.1"

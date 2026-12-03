@@ -1,6 +1,6 @@
 {
-  "program_version": "0.5.10",
-  "core_version": "0.5.2",
+  "program_version": "0.5.12",
+  "core_version": "0.5.3",
   "program": "bin/project-owner",
   "state_id": "connected-learning",
   "descriptor": "contracts/directory.fds",

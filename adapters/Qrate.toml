@@ -1,12 +1,12 @@
 [module]
 name = "courseware.adapters"
-version = "0.5.2"
+version = "0.5.3"
 description = "Adapt course packages into ordered chapters, navigation and exercise checks."
 
 [requires]
 "qn.build.cargo" = "^0.3"
 "qn.tablet.reader.contract" = "=0.5.0"
-"quneic.learning.contract" = "=0.5.0"
+"quneic.learning.contract" = "=0.5.1"
 
 [run]
 prepare-import = ["validate-learning-map"]
@@ -20,7 +20,7 @@ inputs = ["src/**/*", "schema/courseware.fds", "schema/archive.fds", "qn.tablet.
 
 [build.courseware-adapters.manifest]
 bin = [{ name = "validate-learning-map", path = "src/bin/validate-learning-map.rs" }]
-package = { build = "build.rs", name = "courseware-adapters", version = "0.5.2", edition = "2024" }
+package = { build = "build.rs", name = "courseware-adapters", version = "0.5.3", edition = "2024" }
 
 [build.courseware-adapters.manifest.dependencies]
 anyhow = { version = "1" }

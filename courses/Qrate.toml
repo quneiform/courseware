@@ -1,6 +1,6 @@
 [module]
 name = "courseware.connected-courses"
-version = "0.5.15"
+version = "0.5.17"
 
 [requires]
 "qn.tablet.app" = "=0.5.8"
@@ -10,18 +10,18 @@ version = "0.5.15"
 [[artifacts]]
 role = "qune.compose.Skene"
 path = "entry.skene.pb"
-sha256 = "bfb1aae2ba5cfe4389264466ebf67bef942fb5cbc1dcfb5941ab03ea8dd15a89"
+sha256 = "790383a3f22a2421a1f47f3999dc035091ac7fa7c973d9d2453a9bcd5d77b477"
 byte_size = 462
 
 [[subqrates]]
 path = "rust-book"
 name = "courseware.rust-book"
-range = "=0.5.2"
+range = "=0.5.3"
 
 [[subqrates]]
 path = "connected-lessons"
 name = "quneic.learning.connected-lessons"
-range = "=0.5.1"
+range = "=0.5.2"
 
 [run]
 desktop = ["connected-learning"]

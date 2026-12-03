@@ -1,0 +1,15 @@
+
+æ
+%quneic/learning/guide/v05/guide.protoquneic.learning.guide.v05+quneic/learning/contents/v05/contents.proto
+core.proto"X
+Passage
+
+chapter_id (	R	chapterId
+parent (	Rparent
+number (	Rnumber"°
+PublishRequestH
+contents (2,.quneic.learning.contents.v05.PublishRequestRcontents
+title (	Rtitle>
+passages (2".quneic.learning.guide.v05.PassageRpassages2O
+GuideF
+Publish).quneic.learning.guide.v05.PublishRequest.qune.core.Positbeditionspè

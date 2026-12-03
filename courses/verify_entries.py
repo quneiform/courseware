@@ -26,7 +26,7 @@ def message(descriptor, name):
 
 def verify(args):
     skene = message(args.compose_schema, "qune.compose.Skene")
-    posit = message(COURSES.parent/"contracts/quneic.learning/0.5.0/learning.fds", "qune.core.Posit")
+    posit = message(COURSES.parent/"contracts/quneic.learning/0.5.1/learning.fds", "qune.core.Posit")
     release = skene.FromString((args.reader_release/"skene.pb").read_bytes())
     method_name = ("qn.tablet.reader.located.v05.Reader/Render" if args.located else
                    "qn.tablet.reader.guided.v05.Reader/RenderText")
@@ -45,7 +45,7 @@ def verify(args):
         checkout = courses / original.relative_to(COURSES)
         with (checkout/"Qrate.toml").open("rb") as stream:
             manifest = tomllib.load(stream)
-        assert manifest["requires"]["qn.tablet.reader"] == ("=0.5.2" if args.located else "=0.5.3")
+        assert manifest["requires"]["qn.tablet.reader"] == ("=0.5.2" if args.located else "=0.5.4")
         item, = [a for a in manifest["artifacts"] if a["role"]=="qune.compose.Skene"]
         raw = (checkout/item["path"]).read_bytes()
         assert len(raw)==item["byte_size"] and hashlib.sha256(raw).hexdigest()==item["sha256"]

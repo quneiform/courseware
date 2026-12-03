@@ -2,7 +2,7 @@
 #[path = "material.rs"]
 pub(crate) mod material;
 use crate::mapping::{Catalog, ResolvedMap, wire};
-use crate::schema::{buf::validate, cel::expr, qune::core, quneic::learning::v1 as learning};
+use crate::schema::{cel::expr, protoarc, qune::core, quneic::learning::v1 as learning};
 use anyhow::{Context, Result};
 use buffa::Message;
 use sha2::{Digest, Sha256};
@@ -109,8 +109,8 @@ pub(crate) fn posit(map: &ResolvedMap, source: &wire::Ref) -> core::Posit {
             ))),
         })
         .collect();
-    let path = validate::FieldPath {
-        elements: vec![validate::FieldPathElement {
+    let path = protoarc::FieldPath {
+        elements: vec![protoarc::FieldPathElement {
             field_number: Some(2),
             ..Default::default()
         }],

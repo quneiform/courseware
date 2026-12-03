@@ -1,0 +1,5 @@
+name = "quneic.learning"
+version = "0.5.1"
+media_type = "application/vnd.google.protobuf.FileDescriptorSet"
+file = "learning.fds"
+sha256 = "ceffd5e9857e438bf0a64136e05120560ef8e16af8b369b29997191c6224d626"

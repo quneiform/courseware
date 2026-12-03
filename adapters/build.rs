@@ -39,7 +39,7 @@ fn main() {
     println!("cargo:rerun-if-changed=contract.toml");
     let owner = env::var_os("QUNE_LEARNING_SCHEMA")
         .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("../contracts/quneic.learning/0.5.0"));
+        .unwrap_or_else(|| PathBuf::from("../contracts/quneic.learning/0.5.1"));
     let release_path = owner.join("release.toml");
     let descriptor = owner.join("learning.fds");
     println!("cargo:rerun-if-changed={}", release_path.display());
@@ -73,7 +73,7 @@ fn main() {
             "cel/expr/checked.proto",
             "cel/expr/syntax.proto",
             "cel/expr/value.proto",
-            "buf/validate/validate.proto",
+            "protoarc/path.proto",
             "quneic/learning/v1/learning.proto",
             "quneic/learning/v1/courseware.proto",
         ])
