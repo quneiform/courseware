@@ -9,6 +9,14 @@ import subprocess
 import tomllib
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
 
+def qrate_section(manifest, path):
+    """The manifest's Qrate section: `[qrate]`, or `[module]`, its earlier name; never both."""
+    if "qrate" in manifest and "module" in manifest:
+        raise ValueError(f"{path} names both [qrate] and [module]; keep [qrate]")
+    if "qrate" not in manifest and "module" not in manifest:
+        raise ValueError(f"{path} has no [qrate] section")
+    return manifest.get("qrate", manifest.get("module"))
+
 
 COURSES = Path(__file__).resolve().parent
 ENTRIES = (
@@ -73,7 +81,7 @@ def verify(args):
         pins = {p.schema.full_name:p.schema.descriptor.value for p in entry.provides}
         assert pins == {name:hashlib.sha256((args.reader_release/file).read_bytes()).digest()
                         for name,file in schemas.items()}
-        print(manifest["module"]["name"], title, item["sha256"])
+        print(qrate_section(manifest, checkout / "Qrate.toml")["name"], title, item["sha256"])
 
 
 if __name__ == "__main__":
