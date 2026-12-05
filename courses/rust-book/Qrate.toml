@@ -1,9 +1,9 @@
 [module]
 name = "courseware.rust-book"
-version = "0.5.3"
+version = "0.5.4"
 
 [requires]
-"qn.tablet.reader" = "=0.5.4"
+"qn.tablet.reader" = "=0.5.5"
 
 [[artifacts]]
 role = "qune.compose.Skene"

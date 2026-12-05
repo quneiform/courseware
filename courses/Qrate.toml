@@ -1,11 +1,11 @@
 [module]
 name = "courseware.connected-courses"
-version = "0.5.18"
+version = "0.5.19"
 
 [requires]
 "qn.tablet.app" = "=0.5.8"
 "qn.build.cargo" = "^0.3"
-"qn.tablet.reader" = "=0.5.4"
+"qn.tablet.reader" = "=0.5.5"
 
 [[artifacts]]
 role = "qune.compose.Skene"
